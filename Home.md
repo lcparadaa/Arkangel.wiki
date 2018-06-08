@@ -128,6 +128,16 @@ En caso de que el valor de la orden ingresada sea **2**, se interpreta que el us
 ![](https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94997364)
 
 
+Para el socket elaborado  para el cliente se establece en el siguiente código. Allí se establece una conexión en el puerto habilitado por el _servidor_, **8081**, y la IP donde se encuentra ejecutando el servidor, que en este caso es la tarjeta, **192.168.43.90**.
 
+Posteriormente se inicia un bucle infinito en donde se le pide al usuario ingresar el valor de la orden, respecto a lo que desee hacer. Luego de obtener el valor de la orden, éste se envía al servidor por medio del socket y luego se castea a un tipo de variable entera, para ser comparada únicamente.
+
+En caso de que la orden sea de valor **1**, el programa asigna el valor de la fecha y la hora actual a una variable llamada _ahora_, cuyo formato es, _día_, _mes_, _año_, _hora_, _minuto_ y _segundo_.
+
+Posteriormente se realiza el proceso de escritura del archivo recibido del servidor, en este caso la tarjeta, de donde se reciben tramas de 512 bits. Al realizar la escritura completa se cierra el flujo _fp_.
+
+Posteriormente se crea una variable tipo _Image_ para que la fotografía tomada sea visualizada inmediatamente después de la transferencia.
+
+En caso de que la orden sea de valor **2**, se interpreta que el usuario no desea tomar más fotografías y cierra la comunicación con el servidor.
 
 ![](https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94997113)
