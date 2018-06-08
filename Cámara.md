@@ -31,6 +31,14 @@ Luego de esta experiencia con las otras cámaras, decidimos probar una que traba
   <img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94990532">
 </p>
 
+**¿Cómo tomar una foto?**
+
+1. Se realiza la conexión física de la cámara en uno de los puertos USB de la placa.
+2. Se configura la cámara en cuanto a formato de salida y resolución:
+`ffprobe  -f v4l2 -i mjpeg -r 160x120 -d /dev/video0`
+3. Se ordena la toma de la foto por medio del software de captura:
+`fswebcam -d /dev/video0 -r 160x120 img.jpg`
+
 <p align="center">
   <img width="160" height="120" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94991453">
 </p>
