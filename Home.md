@@ -113,8 +113,21 @@ Visualización de imagen:
 
 En el código de "_servidor2.py_" se muestra la implementación de sockets para establecer un servidor en el puerto **8081**.
 Posteriormente se observa un bucle infinito en donde se ejecutan las acciones requeridas por el usuario, dependiendo del valor de la variable _orden_, el cual puede tomar el valor de **1** o **2**. Dicho valor se asigna por medio de un socket _cliente_.
+
 En caso de que el usuario de la orden de valor **1**, se recibe una cadena de caracteres con las fecha y la hora actuales del lugar donde se encuentre el usuario y se asigna a la variable _ahora_.
-Posteriormente, por medio de ordenes del sistema, 
+
+Posteriormente, por medio de ordenes del sistema, se copia y se cambia el nombre de la fotografía tomada por la cámara por la fecha y la hora recibidas.
+
+Luego de ésto, se realiza el proceso de enviar al _cliente_ la fotografía con el nuevo nombre, por medio del socket en lineas de 512 bits.
+
+luego de haber enviado el archivo personalizado, implementando de nuevo ordenes del sistema se elimina dicha fotografía del almacenamiento de la tarjeta, se espera dos segundos y se cierra la comunicación con el cliente.
+
+En caso de que el valor de la orden ingresada sea **2**, se interpreta que el usuario no desea tomar más fotografías y simplemente se cierra la comunicación con el cliente.
+
+ 
 ![](https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94997364)
+
+
+
 
 ![](https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94997113)
