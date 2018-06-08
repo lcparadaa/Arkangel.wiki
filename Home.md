@@ -117,3 +117,5 @@ Visualización de imagen:
 ### Explicación de código
 
 ![](https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94996867)
+
+![](https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94997113)
