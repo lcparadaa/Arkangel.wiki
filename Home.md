@@ -38,28 +38,26 @@ Adicional a esto, los programas usados para la captura de la foto fueron Fswebca
 
 El trabajo con dicho dispositivo desde en el comienzo no fue el esperado, ya que en primer lugar se trataba de un driver bastante viejo (OV534), el cual nos presentaba de manera persistente que existía un error de protocolo asociado al puerto USB, problema que hasta la fecha no pudimos resolver en nuestros múltiples intentos.
 
-![](img width="300" height="200" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94979104")
-  <img width="300" height="200" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94979104">
-</p>
+![](https://writelatex.s3.amazonaws.com/dckwrkvmdwcd/uploads/7/25509066/1.png?X-Amz-Expires=14400&X-Amz-Date=20180608T132504Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJF667VKUK4OW3LCA/20180608/us-east-1/s3/aws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=87b559bba32187149f3300296aa2a8f59746e28f1099da5cfabfe6cf1d31258e)
+ 
 
 Con el objetivo de ver si con un driver más genérico se pudiese tomar la foto sin tener el inconveniente encontrado con el dispositivo ya mencionado, se tomó la decisión de probar con otra cámara y en este caso fue la Genius Webcam 310.
 
-![](img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94980080")
-</p>
+![](https://writelatex.s3.amazonaws.com/dckwrkvmdwcd/uploads/8/25509288/1.jpg?X-Amz-Expires=14400&X-Amz-Date=20180608T132634Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJF667VKUK4OW3LCA/20180608/us-east-1/s3/aws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=b35c6f665ea7b8b328b1e5c28115eb018424d45f79c00e4d9166fbd6adc4ad7b)
+
 
 En este caso, el driver que se usa para esta cámara es el UVC (USB Video Class), siendo uno de los controladores más comunes y si bien no ocurrió el inconveniente que encontramos con la PS3 Eye, se encontró de nuevo un problema con respecto al puerto USB (o a su controlador) ya que se arroja un reporte de que el almacenamiento está lleno y esto se debe según varias fuentes en internet, a la configuración del ancho de banda por el cual se trasmiten los datos en el USB.
 !(img width="300" height="400" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94981139")
-  <img width="300" height="400" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94981139">
-</p>
+  
+
 Se buscó también trabajar con otra cámara la cual trabajaba con el UVC, un modelo genérico llamado Ecotec USB 2.0, con la cual no se tuvo ninguno de los dos errores anteriores pero surgió uno al momento de realizar su configuración por medio de la herramienta ffprobe, la cual fue instalada vía buildroot desde el paquete ffmpeg, se trató en si de que el formato de salida de la imagen (YUYU) no acepta la configuración y nunca termina el proceso, terminando así el tiempo de espera de la captura de frames. 
-<p align="center">
-  ![img width="350" height="250" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94988973"]<img width="350" height="250" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94988973">
-</p>
+
+  ![](https://writelatex.s3.amazonaws.com/dckwrkvmdwcd/uploads/10/25511832/1.png?X-Amz-Expires=14400&X-Amz-Date=20180608T133239Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJF667VKUK4OW3LCA/20180608/us-east-1/s3/aws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=4f35602216391e5ec97f9577cedb9a4f76f631de65512f9ae76621cbb33a8daa)
+
 Luego de esta experiencia con las otras cámaras, decidimos probar una que trabajara con el formato de salida mpeg y dependiese directamente del controlador UVC, así que usamos la Logitech C170 con dicho fin, usando la configuración por medio de ffprobe y fswebcam, se pudo generar una foto con resolución de 160x120.
-<p align="center">
-![](img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94990532">)
-  <img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94990532">
-</p>
+
+![](https://writelatex.s3.amazonaws.com/dckwrkvmdwcd/uploads/11/25512460/1.jpg?X-Amz-Expires=14400&X-Amz-Date=20180608T133343Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJF667VKUK4OW3LCA/20180608/us-east-1/s3/aws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=d947d5a42d4951d0730bff77a20d712c71ba54466d40db61b8eb58d810f6da73)
+  
 
 **¿Cómo tomar una foto?**
 
@@ -69,10 +67,7 @@ Luego de esta experiencia con las otras cámaras, decidimos probar una que traba
 3. Se ordena la toma de la foto por medio del software de captura:
 `fswebcam -d /dev/video0 -r 160x120 img.jpg`
 
-![](img width="160" height="120" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94991453")
-<p align="center">
-  <img width="160" height="120" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94991453">
-</p>
+![](https://writelatex.s3.amazonaws.com/dckwrkvmdwcd/uploads/12/25512738/1.jpeg?X-Amz-Expires=14400&X-Amz-Date=20180608T133407Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJF667VKUK4OW3LCA/20180608/us-east-1/s3/aws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=e314087cdb0a20cad52fbf74bb3b4cb81051e0522a04e780ff6f3f8a75abf772)
 
 Comunicación Wi-Fi
 
