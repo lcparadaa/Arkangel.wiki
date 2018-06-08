@@ -26,6 +26,10 @@ Se buscó también trabajar con otra cámara la cual trabajaba con el UVC, un mo
 <p align="center">
   <img width="350" height="250" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94988973">
 </p>
+Luego de esta experiencia con las otras cámaras, decidimos probar una que trabajara con el formato de salida mpeg y dependiese directamente del controlador UVC, así que usamos la Logitech C170 con dicho fin, usando la configuración por medio de ffprobe y fswebcam, se pudo generar una foto con resolución de 160x120.
+<p align="center">
+  <img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94990532">
+</p>
 
 
 
