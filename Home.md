@@ -111,3 +111,9 @@ Visualización de imagen:
 
 ![](https://writelatex.s3.amazonaws.com/qmvcvrbbmtnn/uploads/16/25513170/1.PNG?X-Amz-Expires=14400&X-Amz-Date=20180608T125415Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJF667VKUK4OW3LCA/20180608/us-east-1/s3/aws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=e56bb66e1fc12bb142f93078c6f61c62c3c0d2b23d0d5a45c6c000d60bc6f19e)
 
+
+***
+
+### Explicación de código
+
+![](https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94996867)
