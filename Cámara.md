@@ -31,5 +31,10 @@ Luego de esta experiencia con las otras cámaras, decidimos probar una que traba
   <img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94990532">
 </p>
 
+<p align="center">
+  <img width="160" height="120" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94991453">
+</p>
+
+
 
 
