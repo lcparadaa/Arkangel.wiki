@@ -31,34 +31,33 @@ Partes con las que cuenta el Robot:
 
 El principal periférico del sistema Arkangel, es la cámara y su software asociado, ya que se busca por medio de la caracterización de ciertos movimientos, determinar el estado del infante en su cuna. Para esto se tomó la decisión de utilizar de manera inicial la cámara Play Station 3 Eye, que cuenta con un sensor óptico OV7720 y a su vez. 
 
-<p align="center">
-  <img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94978485">
-</p>
+![](https://writelatex.s3.amazonaws.com/dckwrkvmdwcd/uploads/6/25508852/1.jpg?X-Amz-Expires=14400&X-Amz-Date=20180608T131348Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJF667VKUK4OW3LCA/20180608/us-east-1/s3/aws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=8b8257de81151786e21cca52907427193ac17a7a423238f160b268c73fc944f5)
+
 
 Adicional a esto, los programas usados para la captura de la foto fueron Fswebcam, Streamer y V4L2grab.
 
 El trabajo con dicho dispositivo desde en el comienzo no fue el esperado, ya que en primer lugar se trataba de un driver bastante viejo (OV534), el cual nos presentaba de manera persistente que existía un error de protocolo asociado al puerto USB, problema que hasta la fecha no pudimos resolver en nuestros múltiples intentos.
 
-<p align="center">
+![](img width="300" height="200" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94979104")
   <img width="300" height="200" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94979104">
 </p>
 
 Con el objetivo de ver si con un driver más genérico se pudiese tomar la foto sin tener el inconveniente encontrado con el dispositivo ya mencionado, se tomó la decisión de probar con otra cámara y en este caso fue la Genius Webcam 310.
 
-<p align="center">
-  <img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94980080">
+![](img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94980080")
 </p>
 
 En este caso, el driver que se usa para esta cámara es el UVC (USB Video Class), siendo uno de los controladores más comunes y si bien no ocurrió el inconveniente que encontramos con la PS3 Eye, se encontró de nuevo un problema con respecto al puerto USB (o a su controlador) ya que se arroja un reporte de que el almacenamiento está lleno y esto se debe según varias fuentes en internet, a la configuración del ancho de banda por el cual se trasmiten los datos en el USB.
-<p align="center">
+!(img width="300" height="400" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94981139")
   <img width="300" height="400" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94981139">
 </p>
 Se buscó también trabajar con otra cámara la cual trabajaba con el UVC, un modelo genérico llamado Ecotec USB 2.0, con la cual no se tuvo ninguno de los dos errores anteriores pero surgió uno al momento de realizar su configuración por medio de la herramienta ffprobe, la cual fue instalada vía buildroot desde el paquete ffmpeg, se trató en si de que el formato de salida de la imagen (YUYU) no acepta la configuración y nunca termina el proceso, terminando así el tiempo de espera de la captura de frames. 
 <p align="center">
-  <img width="350" height="250" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94988973">
+  ![img width="350" height="250" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94988973"]<img width="350" height="250" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94988973">
 </p>
 Luego de esta experiencia con las otras cámaras, decidimos probar una que trabajara con el formato de salida mpeg y dependiese directamente del controlador UVC, así que usamos la Logitech C170 con dicho fin, usando la configuración por medio de ffprobe y fswebcam, se pudo generar una foto con resolución de 160x120.
 <p align="center">
+![](img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94990532">)
   <img width="300" height="300" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94990532">
 </p>
 
@@ -70,10 +69,45 @@ Luego de esta experiencia con las otras cámaras, decidimos probar una que traba
 3. Se ordena la toma de la foto por medio del software de captura:
 `fswebcam -d /dev/video0 -r 160x120 img.jpg`
 
+![](img width="160" height="120" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94991453")
 <p align="center">
   <img width="160" height="120" src="https://www.overleaf.com/docs/16859799hhqcqyssmwfq/atts/94991453">
 </p>
 
+Comunicación Wi-Fi
+
+***
+
+### * Comunicación Servidor-cliente: 
 
 
+Para comunicar la tarjeta con el computador, se hace un sistema servidor-cliente, en el cual es necesario que ambos dispositivos estén conectados a la misma red. 
+
+Principio de funcionamiento:
+
+![](http://3.bp.blogspot.com/-f10YeQOkz6I/VLWijSw4ryI/AAAAAAAAFJA/EvlMyrzqoUg/s1600/client-server.png)[]
+
+Aunque en el diagrama anterior se ve un proceso bilateral, en este caso, el envío de la imagen solo se hará del servidor al cliente. 
+
+Diagrama de bloques: 
+
+![](http://3.bp.blogspot.com/-VOuAom07Ebs/VLXsH8E4wkI/AAAAAAAAFJQ/Jo8mwK_R6tM/s1600/socket.gif)[]
+
+### * Web Server:
+
+La intención era obtener información con la aplicación, haciendo uso de un servidor web. 
+
+Interfaz gráfica de la aplicación:
+
+Home:
+
+![](https://writelatex.s3.amazonaws.com/qmvcvrbbmtnn/uploads/16/25513170/2.PNG?X-Amz-Expires=14400&X-Amz-Date=20180608T125249Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJF667VKUK4OW3LCA/20180608/us-east-1/s3/aws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=47f6906e04191b672f464c1f838dcf1d784e0a8075b4b2056f752d2a23a1b4f0)
+
+Botón de captura:
+
+![](https://writelatex.s3.amazonaws.com/qmvcvrbbmtnn/uploads/16/25513170/3.PNG?X-Amz-Expires=14400&X-Amz-Date=20180608T125346Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJF667VKUK4OW3LCA/20180608/us-east-1/s3/aws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=62af1101980ddec0d3da69a7dcfdce90cb8956846d5343a298afda943585705c)
+
+Visualización de imagen:
+
+![](https://writelatex.s3.amazonaws.com/qmvcvrbbmtnn/uploads/16/25513170/1.PNG?X-Amz-Expires=14400&X-Amz-Date=20180608T125415Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJF667VKUK4OW3LCA/20180608/us-east-1/s3/aws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=e56bb66e1fc12bb142f93078c6f61c62c3c0d2b23d0d5a45c6c000d60bc6f19e)
 
